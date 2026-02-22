@@ -3,36 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Dashboard</title>
+    <title>Projects</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🚀 Project Dashboard</h1>
-            <p class="subtitle">Track all your ventures in one place</p>
-            <button class="btn-primary" onclick="openModal()">+ Add Project</button>
+            <h1>Projects</h1>
+            <p class="subtitle">Track everything you're building</p>
+            <button class="btn-primary" onclick="openModal()">+ New Project</button>
         </header>
 
         <div class="stats-bar">
             <div class="stat">
                 <span class="stat-number" id="total-count">0</span>
-                <span class="stat-label">Total Projects</span>
+                <span class="stat-label">total</span>
             </div>
             <div class="stat">
                 <span class="stat-number" id="active-count">0</span>
-                <span class="stat-label">Active</span>
+                <span class="stat-label">active</span>
             </div>
             <div class="stat">
                 <span class="stat-number" id="planning-count">0</span>
-                <span class="stat-label">Planning</span>
+                <span class="stat-label">planning</span>
             </div>
             <div class="stat">
                 <span class="stat-number" id="paused-count">0</span>
-                <span class="stat-label">Paused</span>
+                <span class="stat-label">paused</span>
             </div>
         </div>
 
@@ -45,61 +45,61 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-            <!-- Projects will be rendered here -->
+            <!-- Projects rendered here -->
         </div>
 
         <div class="empty-state" id="empty-state" style="display: none;">
-            <div class="empty-icon">📋</div>
+            <div class="empty-icon">○</div>
             <h3>No projects yet</h3>
             <p>Add your first project to get started</p>
         </div>
     </div>
 
-    <!-- Add/Edit Modal -->
+    <!-- Modal -->
     <div class="modal" id="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 id="modal-title">Add Project</h2>
+                <h2 id="modal-title">New Project</h2>
                 <button class="close-btn" onclick="closeModal()">&times;</button>
             </div>
             <form id="project-form">
                 <input type="hidden" id="project-id">
                 
                 <div class="form-group">
-                    <label for="name">Project Name *</label>
-                    <input type="text" id="name" required placeholder="My Awesome Project">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="My project">
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="type">Type *</label>
+                        <label for="type">Type</label>
                         <select id="type" required>
-                            <option value="app">📱 App</option>
-                            <option value="website">🌐 Website</option>
-                            <option value="business">💼 Business</option>
-                            <option value="other">📦 Other</option>
+                            <option value="app">App</option>
+                            <option value="website">Website</option>
+                            <option value="business">Business</option>
+                            <option value="other">Other</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="status">Status *</label>
+                        <label for="status">Status</label>
                         <select id="status" required>
-                            <option value="active">🟢 Active</option>
-                            <option value="planning">🟡 Planning</option>
-                            <option value="paused">🟠 Paused</option>
-                            <option value="completed">🔵 Completed</option>
-                            <option value="archived">⚪ Archived</option>
+                            <option value="active">Active</option>
+                            <option value="planning">Planning</option>
+                            <option value="paused">Paused</option>
+                            <option value="completed">Completed</option>
+                            <option value="archived">Archived</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <textarea id="description" rows="3" placeholder="Brief description of the project..."></textarea>
+                    <textarea id="description" rows="2" placeholder="What is this project about?"></textarea>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="url">URL / Link</label>
+                        <label for="url">URL</label>
                         <input type="url" id="url" placeholder="https://...">
                     </div>
                     <div class="form-group">
@@ -109,18 +109,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="notes">Notes</label>
-                    <textarea id="notes" rows="2" placeholder="Quick notes, todos, ideas..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="tags">Tags (comma separated)</label>
+                    <label for="tags">Tags</label>
                     <input type="text" id="tags" placeholder="mvp, startup, side-project">
                 </div>
 
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
-                    <button type="submit" class="btn-primary">Save Project</button>
+                    <button type="submit" class="btn-primary">Save</button>
                 </div>
             </form>
         </div>
